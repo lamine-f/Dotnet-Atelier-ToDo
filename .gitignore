@@ -64,6 +64,7 @@ PublishProfiles/
 *.aux
 *.out
 *.log
+*.pdf
 
 ## Claude
 .claude/
