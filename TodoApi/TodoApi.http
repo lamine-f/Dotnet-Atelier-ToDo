@@ -1,0 +1,68 @@
+@TodoApi_HostAddress = http://localhost:5117
+@token = {{login.response.body.token}}
+
+### ===== Auth =====
+
+### Register (User)
+POST {{TodoApi_HostAddress}}/api/Auth/register
+Content-Type: application/json
+
+{
+  "username": "user1",
+  "password": "Password123!",
+  "role": "User"
+}
+
+### Register (Admin)
+POST {{TodoApi_HostAddress}}/api/Auth/register
+Content-Type: application/json
+
+{
+  "username": "admin1",
+  "password": "Password123!",
+  "role": "Admin"
+}
+
+### Login
+# @name login
+POST {{TodoApi_HostAddress}}/api/Auth/login
+Content-Type: application/json
+
+{
+  "username": "admin1",
+  "password": "Password123!"
+}
+
+### ===== TodoItems =====
+
+### Get all
+GET {{TodoApi_HostAddress}}/api/TodoItems
+Authorization: Bearer {{token}}
+
+### Get by id
+GET {{TodoApi_HostAddress}}/api/TodoItems/REPLACE_WITH_VALID_ID
+Authorization: Bearer {{token}}
+
+### Create
+POST {{TodoApi_HostAddress}}/api/TodoItems
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Faire les courses",
+  "isComplete": false
+}
+
+### Update
+PUT {{TodoApi_HostAddress}}/api/TodoItems/REPLACE_WITH_VALID_ID
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Faire les courses",
+  "isComplete": true
+}
+
+### Delete
+DELETE {{TodoApi_HostAddress}}/api/TodoItems/REPLACE_WITH_VALID_ID
+Authorization: Bearer {{token}}

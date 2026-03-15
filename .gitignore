@@ -1,0 +1,69 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio
+.vs/
+*.rsuser
+
+## Rider
+.idea/
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+## NuGet
+**/[Pp]ackages/*
+*.nupkg
+**/packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## User-specific
+appsettings.Development.json
+
+## Logs
+*.log
+crash*.json
+
+## Test results
+[Tt]est[Rr]esult*/
+coverage*/
+*.coverage
+*.coveragexml
+
+## Docker
+docker-compose.override.yml
+
+## Environnement / Secrets
+*.env
+secrets.json
+
+## VS Code
+.vscode/
+
+## Divers .NET
+*.cache
+BundleArtifacts/
+PublishProfiles/
+
+## LaTeX
+*.tex
+*.aux
+*.out
+*.log
+
+## Claude
+.claude/
