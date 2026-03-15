@@ -1,0 +1,24 @@
+services:
+  api:
+    build:
+      context: ./TodoApi
+    ports:
+      - "8888:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - TodoDatabase__ConnectionString=mongodb://mongo:27017
+      - TodoDatabase__DatabaseName=TodoDb
+      - TodoDatabase__TodoItemsCollectionName=TodoItems
+      - TodoDatabase__UsersCollectionName=Users
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+
+volumes:
+  mongodata:
